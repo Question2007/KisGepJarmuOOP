@@ -19,7 +19,6 @@ namespace KisGepJarmuOOP
 		public void jarmuvekJonnek(string fajlEleres)
 		{
 			StreamReader sr = new StreamReader(fajlEleres);
-			string line; 
 			while (!sr.EndOfStream)
 			{
 				string[] sor = sr.ReadLine().Split(";");
@@ -32,6 +31,17 @@ namespace KisGepJarmuOOP
 				}
 			}
 			sr.Close();
+
+		}
+
+		public void kiketMertunkbe(string fajleleres) {
+			using (StreamWriter sw = new StreamWriter("buntetes.txt"))
+			{
+				foreach (var item in jarmuvek)
+				{
+					sw.WriteLine(item);
+				}
+			}
 
 		}
 	}
